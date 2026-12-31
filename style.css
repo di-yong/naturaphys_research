@@ -772,13 +772,14 @@ body.home-page a:focus-visible, body.home-page button:focus-visible {
     outline: 1px solid var(--soft); outline-offset: 6px;
 }
 body.home-page #bg, body.work-page #bg {
-    position: fixed; inset: 0; z-index: -2; background: center/cover;
+    position: fixed; inset: 0; z-index: 0; background: center/cover; pointer-events: none;
 }
 body.home-page #shade, body.work-page #shade {
-    position: fixed; inset: 0; z-index: -1; background: #0c0b0a;
+    position: fixed; inset: 0; z-index: 0; background: #0c0b0a; pointer-events: none;
     opacity: 0; transition: opacity 1.2s;
 }
 body.home-page:not([data-at="home"]) #shade, body.work-page #shade { opacity: .68; }
+body.work-page #object-card { position: relative; z-index: 1; }
 body.home-page canvas, body.work-page canvas {
     position: fixed; inset: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 9;
@@ -815,6 +816,7 @@ body.home-page #menu nav a { color: var(--ink); opacity: .78; transition: opacit
 body.home-page #menu nav a:hover, body.home-page #menu nav a.on { opacity: 1; }
 
 body.home-page section {
+    position: relative; z-index: 1;
     display: none; min-height: 100vh; padding: var(--top) 40px 96px;
 }
 body.home-page section.on {
