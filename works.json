@@ -1,0 +1,121 @@
+{
+  "works": [
+    {
+      "category": "Wild Silk",
+      "object": "Wild Silk Trousers",
+      "code": "WS-TR-01",
+      "material": "Vintage Hand-spun Tussah Silk",
+      "process": "Botanical Dye",
+      "dimensions": "Length 95 CM",
+      "thickness": "3MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/WildSilk/WildSilk_Trousers_01.png"
+    },
+    {
+      "category": "Wild Silk",
+      "object": "Wild Silk Coat",
+      "code": "WS-MA-01",
+      "material": "Vintage Hand-spun Tussah Silk",
+      "process": "Botanical Dye",
+      "dimensions": "Length 100 CM",
+      "thickness": "2.5MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/WildSilk/WildSilk_Mantle_01.png"
+    },
+    {
+      "category": "Wild Silk",
+      "object": "Wild Silk Drop-Crotch Trousers",
+      "code": "WS-LCT-01",
+      "material": "Vintage Hand-spun Tussah Silk",
+      "process": "Botanical Dye",
+      "dimensions": "Length 95 CM",
+      "thickness": "3MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/WildSilk/WildSilk_Low_Crotch_Trousers_01.png"
+    },
+    {
+      "category": "Fireweed",
+      "object": "Fireweed Gilet",
+      "code": "FW-GI-01",
+      "material": "Vintage Hand-spun Fireweed (Gerbera delavayi)",
+      "process": "Botanical Dye / Natural Weathering",
+      "dimensions": "-",
+      "thickness": "1.5MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/FireWeed/FireWeed_Gilet_01.png"
+    },
+    {
+      "category": "Fireweed",
+      "object": "Fireweed Drop-Crotch Trousers",
+      "code": "FW-LCT-01",
+      "material": "Vintage Hand-spun Fireweed (Gerbera delavayi) / Vintage Hand-spun Tussah Silk",
+      "process": "Botanical Dye",
+      "dimensions": "Chest 170 / Length 90 CM",
+      "thickness": "2MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/FireWeed/FireWeed_Low_Crotch_Trousers_01.png"
+    },
+    {
+      "category": "Fireweed",
+      "object": "Fireweed Coat",
+      "code": "FW-MA-01",
+      "material": "Vintage Hand-spun Fireweed (Gerbera delavayi) / Vintage Hand-spun Tussah Silk",
+      "process": "Botanical Dye",
+      "dimensions": "Chest 170 / Length 115 CM",
+      "thickness": "1.5MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/FireWeed/FireWeed_Mantle_01.png"
+    },
+    {
+      "category": "Fireweed",
+      "object": "Fireweed Robe",
+      "code": "FW-RB-01",
+      "material": "Vintage Hand-spun Fireweed (Gerbera delavayi)",
+      "process": "Botanical Dye",
+      "dimensions": "Chest 160 / Length 128 CM",
+      "thickness": "1.5MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/FireWeed/FireWeed_Robe_01.png"
+    },
+    {
+      "category": "Fireweed",
+      "object": "Fireweed Robe",
+      "code": "FW-RB-02",
+      "material": "Vintage Hand-spun Fireweed (Gerbera delavayi) / Vintage Hand-spun Tussah Silk",
+      "process": "Botanical Dye",
+      "dimensions": "Length 110 CM",
+      "thickness": "1.5MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/FireWeed/FireWeed_Robe_02.png"
+    },
+    {
+      "category": "Hemp",
+      "object": "Hemp Robe",
+      "code": "HP-RB-01",
+      "material": "Handwoven Hemp",
+      "process": "Botanical Dye",
+      "dimensions": "-",
+      "thickness": "3MM",
+      "weight": "-",
+      "seq": "1/1",
+      "state": "IN ARCHIVE",
+      "image": "assets/Hemp/Hemp_Robe_01.png"
+    }
+  ]
+}

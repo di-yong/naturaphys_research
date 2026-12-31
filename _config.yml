@@ -1,0 +1,7 @@
+# Files GitHub Pages should not serve from natphx.com.
+exclude:
+  - works.json
+  - scripts
+  - package.json
+  - package-lock.json
+  - node_modules

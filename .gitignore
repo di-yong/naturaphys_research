@@ -1,0 +1,26 @@
+# Root-level screenshots (dev artifacts)
+/*.png
+
+# Playwright MCP debug logs
+.playwright-mcp/
+
+# Original photos stay on this computer; the site uses the WebP copies
+/assets/*/*.png
+/assets/*/*.jpg
+/assets/*/*.jpeg
+/assets/*/*.PNG
+/assets/*/*.JPG
+/assets/*/*.JPEG
+
+# Local build tools
+node_modules/
+
+# The admin stays on this computer; the repository is public
+/_admin/
+/manage.bat
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
