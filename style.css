@@ -485,6 +485,48 @@ html.js body:not(.archive-unlocked) #screen-list {
 #card-prev { right: 112px; }
 #card-next { right: 40px; }
 
+#about-section {
+    width: 100%;
+    padding: 40px 60px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+html.js body:not(.archive-unlocked) #about-section {
+    display: none;
+}
+
+.about-label {
+    margin: 0 0 28px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: #8a8680;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.about-tagline {
+    margin: 0 0 22px;
+    font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
+    font-weight: 200;
+    font-size: 14px;
+    letter-spacing: 0.28em;
+    line-height: 1.8;
+    color: #d6d2ca;
+    text-transform: uppercase;
+}
+
+.about-text {
+    margin: 0;
+    max-width: 560px;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    line-height: 1.9;
+    color: #a09d94;
+}
+
 #contact-layer {
     height: 100vh;
     display: flex;
@@ -568,6 +610,15 @@ html.js body:not(.archive-unlocked) #screen-list {
 
     #screen-list {
         padding: 72px 24px;
+    }
+
+    #about-section {
+        padding: 24px 24px 96px;
+    }
+
+    .about-tagline {
+        font-size: 13px;
+        letter-spacing: 0.18em;
     }
     #object-list {
         max-width: 100%;
