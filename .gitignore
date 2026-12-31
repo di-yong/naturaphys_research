@@ -12,6 +12,11 @@
 /assets/*/*.JPG
 /assets/*/*.JPEG
 
+# Instagram publish needs public JPEGs under assets/ig/
+!/assets/ig/
+!/assets/ig/*.jpg
+!/assets/ig/*.jpeg
+
 # Local build tools
 node_modules/
 

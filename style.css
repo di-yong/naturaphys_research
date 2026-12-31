@@ -47,7 +47,7 @@ body.has-cursor {
 }
 
 body.work-page {
-    background-color: #0e0e0c;
+    background-color: transparent;
     background-image: none;
 }
 
@@ -328,7 +328,7 @@ html.js body:not(.archive-unlocked) #screen-list {
     display: grid;
     grid-template-columns: auto 1fr;
     height: 100vh;
-    background: #0e0e0c;
+    background: transparent;
 }
 
 #card-img {
@@ -337,7 +337,7 @@ html.js body:not(.archive-unlocked) #screen-list {
     height: 100vh;
     padding: 0;
     border: 0;
-    background: #0e0e0c;
+    background: transparent;
     cursor: zoom-in;
     color: inherit;
     appearance: none;
@@ -602,7 +602,7 @@ html.js body:not(.archive-unlocked) #about-section {
         position: fixed;
         inset: 0 0 auto;
         height: 56px;
-        background: #0e0e0c;
+        background: rgba(12, 11, 10, 0.72);
         z-index: 2000;
     }
 
@@ -782,7 +782,7 @@ body.home-page:not([data-at="home"]) #shade, body.work-page #shade { opacity: .6
 body.work-page #object-card { position: relative; z-index: 1; }
 body.home-page canvas, body.work-page canvas {
     position: fixed; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 9;
+    pointer-events: none; z-index: 4;
 }
 body.home-page #custom-cursor, body.work-page #custom-cursor { display: none; }
 body.work-page #card-email { user-select: text; -webkit-user-select: text; }
@@ -803,8 +803,8 @@ body.home-page #toggle::before, body.home-page #toggle::after {
 body.home-page #toggle[aria-expanded="false"]::after { transform: rotate(90deg); }
 body.home-page #toggle[aria-expanded="false"]::before { transform: rotate(180deg); }
 body.home-page #menu nav {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-    margin-top: 22px; font-weight: 300; font-size: 11.5px; line-height: 20px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+    margin-top: 28px; font-weight: 300; font-size: 11.5px; line-height: 20px;
     letter-spacing: .16em;
     transition: opacity .45s ease, transform .45s ease, visibility 0s;
 }
@@ -828,34 +828,60 @@ body.home-page h2 {
     letter-spacing: .28em; padding-left: .28em; margin: 0 0 52px;
     color: var(--ink); text-transform: uppercase; text-align: center;
 }
-body.home-page .tiles { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; }
-body.home-page .tile { position: relative; width: 200px; height: 200px; overflow: hidden; }
+body.home-page .tiles { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
+body.home-page .tile {
+    position: relative; width: 200px; height: 200px; overflow: hidden;
+    /* Soft edges: ~8% fade each side (was 14%, a touch too dissolved). */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
 body.home-page .tile img {
     width: 100%; height: 100%; object-fit: cover;
-    filter: brightness(.78) saturate(.85); transition: filter .6s, transform 1.4s;
+    filter: brightness(.72) saturate(.75) contrast(.96);
+    transition: filter .6s, transform 1.4s;
 }
 body.home-page .tile:hover img, body.home-page .tile:focus-visible img {
-    filter: brightness(.95); transform: scale(1.05);
+    filter: brightness(.9) saturate(.85) contrast(1);
+    transform: scale(1.04);
 }
 body.home-page .tile span {
     position: absolute; inset: 0; display: grid; place-items: center;
     font-size: 12px; letter-spacing: .18em; padding-left: .18em;
-    color: var(--ink); text-transform: uppercase; text-shadow: 0 0 12px #000;
+    color: var(--ink); text-transform: uppercase; text-shadow: 0 0 14px #000, 0 0 4px #000;
 }
 body.home-page .works {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 232px));
     gap: 56px 32px; justify-content: center; width: 100%; max-width: 760px;
 }
+body.home-page .works a { display: block; }
 body.home-page .works img {
     display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover;
     filter: brightness(.85); transition: filter .5s;
+    /* Soft edge only on the photo — not on the caption under it. ~5% fade. */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
 }
 body.home-page .works a:hover img { filter: none; }
 body.home-page .works small {
-    display: block; margin-top: 14px; font-size: 11px; line-height: 20px;
-    letter-spacing: .1em; color: var(--dim);
+    display: block; margin-top: 14px; padding-left: 10px;
+    font-size: 11px; line-height: 20px;
+    letter-spacing: .1em; color: #c4bfb4;
 }
-body.home-page .works b { font-weight: 300; font-size: 12.5px; letter-spacing: .04em; color: var(--soft); }
+body.home-page .works b {
+    font-weight: 300; font-size: 12.5px; letter-spacing: .04em; color: #eeeae0;
+}
 body.home-page .text { width: 100%; max-width: 480px; text-align: center; }
 body.home-page .text p { margin: 0 0 24px; }
 body.home-page .text .big { font-weight: 300; font-size: 14px; letter-spacing: .12em; color: var(--ink); }
