@@ -167,8 +167,10 @@ function slugifyCategory(name) {
 function sectionsHtml(works) {
   const grouped = groups(works);
   const tiles = grouped.map((group) => {
-    const first = group.works[0];
-    return `        <a class="tile" href="#${slugifyCategory(group.category)}"><img src="${thumbPath(first)}" alt="" loading="lazy" /><span>${esc(group.category)}</span></a>`;
+    const slug = slugifyCategory(group.category);
+    const tileFile = `assets/tiles/${slug}.webp`;
+    const src = fs.existsSync(path.join(root, tileFile)) ? tileFile : thumbPath(group.works[0]);
+    return `        <a class="tile" href="#${slug}"><img src="${src}" alt="" loading="lazy" /><span>${esc(group.category)}</span></a>`;
   }).join("\n");
   const collection = `    <section id="collection"><h2>Collection</h2>\n      <div class="tiles">\n${tiles}\n      </div>\n    </section>`;
   const materialSections = grouped.map((group) => {
@@ -305,7 +307,7 @@ function removeUnusedPhotos(works) {
   const assets = path.join(root, "assets");
   if (!fs.existsSync(assets)) return;
   for (const entry of fs.readdirSync(assets, { withFileTypes: true })) {
-    if (!entry.isDirectory() || ["thumbs", "fonts", "bg", "ig"].includes(entry.name)) continue;
+    if (!entry.isDirectory() || ["thumbs", "fonts", "bg", "ig", "tiles"].includes(entry.name)) continue;
     const dir = path.join(assets, entry.name);
     for (const file of fs.readdirSync(dir)) {
       if (!file.toLowerCase().endsWith(".webp")) continue;
