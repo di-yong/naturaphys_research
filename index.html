@@ -7,7 +7,6 @@
       name="description"
       content="Exploring the relationship between natural fibres, material processes, traditional craftsmanship and the physical world." />
     <link rel="canonical" href="https://natphx.com/" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#121210" />
     <meta property="og:title" content="NATPHX — Natural Materials &amp; Textile Archive" />
@@ -21,101 +20,88 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NATPHX","url":"https://natphx.com/","email":"archive@natphx.com","description":"Exploring the relationship between natural fibres, material processes, traditional craftsmanship and the physical world."}</script>
-
     <meta name="apple-mobile-web-app-capable" content="yes" />
-
     <link rel="icon" type="image/png" href="assets/icon-96.png" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
     <link rel="stylesheet" href="style.css" />
-    <script>document.documentElement.classList.add('js')</script>
   </head>
-  <body>
-    <div id="custom-cursor"></div>
+  <body class="home-page" data-at="home">
+    <div id="bg"></div>
+    <div id="shade"></div>
+    <a id="mark" href="#home">NATPHX</a>
 
-    <section id="screen-brand">
-      <h1 id="brand-name">NATPHX</h1>
-      <a href="#screen-list" id="brand-cue">ENTER ARCHIVE</a>
-    </section>
-
-    <section id="screen-list">
-      <!-- archive-list -->
-      <nav id="object-list" aria-label="Archive">
-        <div class="list-group">
-          <div class="list-category">Wild Silk</div>
-          <a class="list-item" href="archive/ws-tr-01/index.html">
-            <img class="item-photo" src="assets/thumbs/ws-tr-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">WS-TR-01</span>
-            <span class="item-name">Wild Silk Trousers</span>
-            <span class="item-state is-here"></span>
-          </a>
-          <a class="list-item" href="archive/ws-ma-01/index.html">
-            <img class="item-photo" src="assets/thumbs/ws-ma-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">WS-MA-01</span>
-            <span class="item-name">Wild Silk Coat</span>
-            <span class="item-state is-here"></span>
-          </a>
-          <a class="list-item" href="archive/ws-lct-01/index.html">
-            <img class="item-photo" src="assets/thumbs/ws-lct-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">WS-LCT-01</span>
-            <span class="item-name">Wild Silk Drop-Crotch Trousers</span>
-            <span class="item-state is-here"></span>
-          </a>
-        </div>
-        <div class="list-group has-gap">
-          <div class="list-category">Fireweed</div>
-          <a class="list-item" href="archive/fw-gi-01/index.html">
-            <img class="item-photo" src="assets/thumbs/fw-gi-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">FW-GI-01</span>
-            <span class="item-name">Fireweed Gilet</span>
-            <span class="item-state is-here"></span>
-          </a>
-          <a class="list-item" href="archive/fw-lct-01/index.html">
-            <img class="item-photo" src="assets/thumbs/fw-lct-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">FW-LCT-01</span>
-            <span class="item-name">Fireweed Drop-Crotch Trousers</span>
-            <span class="item-state is-here"></span>
-          </a>
-          <a class="list-item" href="archive/fw-ma-01/index.html">
-            <img class="item-photo" src="assets/thumbs/fw-ma-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">FW-MA-01</span>
-            <span class="item-name">Fireweed Coat</span>
-            <span class="item-state is-here"></span>
-          </a>
-          <a class="list-item" href="archive/fw-rb-01/index.html">
-            <img class="item-photo" src="assets/thumbs/fw-rb-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">FW-RB-01</span>
-            <span class="item-name">Fireweed Robe</span>
-            <span class="item-state is-here"></span>
-          </a>
-          <a class="list-item" href="archive/fw-rb-02/index.html">
-            <img class="item-photo" src="assets/thumbs/fw-rb-02.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">FW-RB-02</span>
-            <span class="item-name">Fireweed Robe</span>
-            <span class="item-state is-here"></span>
-          </a>
-        </div>
-        <div class="list-group has-gap">
-          <div class="list-category">Hemp</div>
-          <a class="list-item" href="archive/hp-rb-01/index.html">
-            <img class="item-photo" src="assets/thumbs/hp-rb-01.webp" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">HP-RB-01</span>
-            <span class="item-name">Hemp Robe</span>
-            <span class="item-state is-here"></span>
-          </a>
-        </div>
+    <div id="menu">
+      <button type="button" id="toggle" aria-label="Menu" aria-expanded="true"></button>
+      <nav>
+        <a href="#collection">COLLECTION</a>
+        <a href="#special-order">SPECIAL ORDER</a>
+        <a href="#about">ABOUT</a>
+        <a href="#correspondence">CORRESPONDENCE</a>
+        <a href="#legal">LEGAL</a>
       </nav>
-      <!-- /archive-list -->
+    </div>
+
+    <!-- archive-list -->
+    <section id="collection"><h2>Collection</h2>
+      <div class="tiles">
+        <a class="tile" href="#wild-silk"><img src="assets/thumbs/ws-tr-01.webp" alt="" loading="lazy" /><span>Wild Silk</span></a>
+        <a class="tile" href="#fireweed"><img src="assets/thumbs/fw-gi-01.webp" alt="" loading="lazy" /><span>Fireweed</span></a>
+        <a class="tile" href="#hemp"><img src="assets/thumbs/hp-rb-01.webp" alt="" loading="lazy" /><span>Hemp</span></a>
+      </div>
+    </section>
+    <section id="wild-silk"><h2>Wild Silk</h2>
+      <div class="works">
+        <a href="archive/ws-tr-01/"><img src="assets/thumbs/ws-tr-01.webp" alt="" loading="lazy" /><small>WS-TR-01<br /><b>Wild Silk Trousers</b></small></a>
+        <a href="archive/ws-ma-01/"><img src="assets/thumbs/ws-ma-01.webp" alt="" loading="lazy" /><small>WS-MA-01<br /><b>Wild Silk Coat</b></small></a>
+        <a href="archive/ws-lct-01/"><img src="assets/thumbs/ws-lct-01.webp" alt="" loading="lazy" /><small>WS-LCT-01<br /><b>Wild Silk Drop-Crotch Trousers</b></small></a>
+      </div>
+    </section>
+    <section id="fireweed"><h2>Fireweed</h2>
+      <div class="works">
+        <a href="archive/fw-gi-01/"><img src="assets/thumbs/fw-gi-01.webp" alt="" loading="lazy" /><small>FW-GI-01<br /><b>Fireweed Gilet</b></small></a>
+        <a href="archive/fw-lct-01/"><img src="assets/thumbs/fw-lct-01.webp" alt="" loading="lazy" /><small>FW-LCT-01<br /><b>Fireweed Drop-Crotch Trousers</b></small></a>
+        <a href="archive/fw-ma-01/"><img src="assets/thumbs/fw-ma-01.webp" alt="" loading="lazy" /><small>FW-MA-01<br /><b>Fireweed Coat</b></small></a>
+        <a href="archive/fw-rb-01/"><img src="assets/thumbs/fw-rb-01.webp" alt="" loading="lazy" /><small>FW-RB-01<br /><b>Fireweed Robe</b></small></a>
+        <a href="archive/fw-rb-02/"><img src="assets/thumbs/fw-rb-02.webp" alt="" loading="lazy" /><small>FW-RB-02<br /><b>Fireweed Robe</b></small></a>
+      </div>
+    </section>
+    <section id="hemp"><h2>Hemp</h2>
+      <div class="works">
+        <a href="archive/hp-rb-01/"><img src="assets/thumbs/hp-rb-01.webp" alt="" loading="lazy" /><small>HP-RB-01<br /><b>Hemp Robe</b></small></a>
+      </div>
+    </section>
+    <!-- /archive-list -->
+
+    <section id="special-order">
+      <div class="text">
+        <h2>Special Order</h2>
+        <p>Special orders are received by correspondence.</p>
+        <p><a href="mailto:archive@natphx.com?subject=Special%20Order">archive@natphx.com</a></p>
+      </div>
     </section>
 
-    <section id="about-section" aria-label="About NATPHX">
-      <p class="about-label">About</p>
-      <p class="about-tagline">Nature. Matter. Process. Form.</p>
-      <p class="about-text">An ongoing study of natural fibres, material structures and the physical language of textiles.</p>
+    <section id="about">
+      <div class="text">
+        <h2>About</h2>
+        <p class="big">Nature. Matter. Process. Form.</p>
+        <p>An ongoing study of natural fibres, material structures and the physical language of textiles.</p>
+      </div>
     </section>
 
-    <section id="contact-layer">
-      <a href="mailto:archive@natphx.com" id="contact-email">ARCHIVE@NATPHX.COM</a>
-      <span id="copyright">&copy; NATPHX 2026</span>
+    <section id="correspondence">
+      <div class="text">
+        <h2>Correspondence</h2>
+        <p><a href="mailto:archive@natphx.com">archive@natphx.com</a></p>
+        <p><a href="https://www.instagram.com/natph.x/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
+      </div>
+    </section>
+
+    <section id="legal">
+      <div class="text">
+        <h2>Legal</h2>
+        <p>&copy; NATPHX <span id="year">2026</span>. All photographs and texts belong to the archive and may not be used without written permission.</p>
+        <p>This website sets no cookies and uses no analytics or tracking.</p>
+      </div>
     </section>
 
     <audio id="click-sound" src="assets/click.wav" preload="auto"></audio>

@@ -160,32 +160,33 @@ function groups(works) {
   return [...result.values()];
 }
 
-function listHtml(works) {
-  return groups(works).map((group, index) => {
-    const items = group.works.map((work) => {
-      const gone = work.state === collected;
-      return `          <a class="list-item${gone ? " is-collected-item" : ""}" href="archive/${work.code.toLowerCase()}/index.html">
-            <img class="item-photo" src="${thumbPath(work)}" width="600" height="800" loading="lazy" alt="" />
-            <span class="item-code">${esc(work.code)}</span>
-            <span class="item-name">${esc(work.object)}</span>
-            <span class="item-state ${gone ? "is-collected" : "is-here"}"></span>
-          </a>`;
-    }).join("\n");
-    return `        <div class="list-group${index ? " has-gap" : ""}">
-          <div class="list-category">${esc(group.category)}</div>
-${items}
-        </div>`;
+function slugifyCategory(name) {
+  return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+function sectionsHtml(works) {
+  const grouped = groups(works);
+  const tiles = grouped.map((group) => {
+    const first = group.works[0];
+    return `        <a class="tile" href="#${slugifyCategory(group.category)}"><img src="${thumbPath(first)}" alt="" loading="lazy" /><span>${esc(group.category)}</span></a>`;
   }).join("\n");
+  const collection = `    <section id="collection"><h2>Collection</h2>\n      <div class="tiles">\n${tiles}\n      </div>\n    </section>`;
+  const materialSections = grouped.map((group) => {
+    const items = group.works.map((work) =>
+      `        <a href="archive/${work.code.toLowerCase()}/"><img src="${thumbPath(work)}" alt="" loading="lazy" /><small>${esc(work.code)}<br /><b>${esc(work.object)}</b></small></a>`
+    ).join("\n");
+    return `    <section id="${slugifyCategory(group.category)}"><h2>${esc(group.category)}</h2>\n      <div class="works">\n${items}\n      </div>\n    </section>`;
+  }).join("\n");
+  return `${collection}\n${materialSections}`;
 }
 
 function writeIndex(works) {
   const file = path.join(root, "index.html");
   const html = fs.readFileSync(file, "utf8");
-  const nav = `<nav id="object-list" aria-label="Archive">\n${listHtml(works)}\n      </nav>`;
   const marker = /<!-- archive-list -->[\s\S]*?<!-- \/archive-list -->/;
   if (!marker.test(html)) throw new Error("Could not find the archive list in index.html.");
   const next = html
-    .replace(marker, () => `<!-- archive-list -->\n      ${nav}\n      <!-- /archive-list -->`)
+    .replace(marker, () => `<!-- archive-list -->\n${sectionsHtml(works)}\n    <!-- /archive-list -->`)
     .replace(/&copy; NATPHX \d{4}/, `&copy; NATPHX ${new Date().getFullYear()}`);
   fs.writeFileSync(file, next);
 }
@@ -255,8 +256,9 @@ function writeWork(work, index, works) {
     <link rel="prefetch" href="../../${next.photo.src}" />
   </head>
   <body class="work-page">
-    <div id="custom-cursor"></div>
-    <a id="card-close" href="../../index.html#screen-list">[ CLOSE ]</a>
+    <div id="bg"></div>
+    <div id="shade"></div>
+    <a id="card-close" href="../../index.html#collection">[ CLOSE ]</a>
     <a id="card-prev" href="../${prev.code.toLowerCase()}/index.html" aria-label="Previous, ${esc(prev.object)}">[ ← ]</a>
     <a id="card-next" href="../${next.code.toLowerCase()}/index.html" aria-label="Next, ${esc(next.object)}">[ → ]</a>
     <main id="object-card">
@@ -303,7 +305,7 @@ function removeUnusedPhotos(works) {
   const assets = path.join(root, "assets");
   if (!fs.existsSync(assets)) return;
   for (const entry of fs.readdirSync(assets, { withFileTypes: true })) {
-    if (!entry.isDirectory() || ["thumbs", "fonts"].includes(entry.name)) continue;
+    if (!entry.isDirectory() || ["thumbs", "fonts", "bg", "ig"].includes(entry.name)) continue;
     const dir = path.join(assets, entry.name);
     for (const file of fs.readdirSync(dir)) {
       if (!file.toLowerCase().endsWith(".webp")) continue;
