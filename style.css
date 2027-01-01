@@ -426,7 +426,7 @@ html.js body:not(.archive-unlocked) #screen-list {
     overflow-wrap: anywhere;
     font-size: 13px;
     letter-spacing: 0.03em;
-    color: #a09d94;
+    color: #c9c4b9;
     line-height: 1.6;
 }
 
@@ -435,7 +435,7 @@ html.js body:not(.archive-unlocked) #screen-list {
     margin-top: 36px;
     font-size: 11px;
     letter-spacing: 0.16em;
-    color: #6f6b62;
+    color: #9a968e;
     text-decoration: none;
     transition: color 0.15s linear;
 }
@@ -812,7 +812,7 @@ body.home-page #menu nav.shut {
     opacity: 0; transform: translateY(-6px); visibility: hidden;
     transition: opacity .3s ease, transform .3s ease, visibility 0s .3s;
 }
-body.home-page #menu nav a { color: var(--ink); opacity: .78; transition: opacity .2s; }
+body.home-page #menu nav a { color: var(--ink); opacity: .92; text-shadow: 0 1px 8px rgba(0,0,0,.55); transition: opacity .2s; }
 body.home-page #menu nav a:hover, body.home-page #menu nav a.on { opacity: 1; }
 
 body.home-page section {
@@ -820,7 +820,7 @@ body.home-page section {
     display: none; min-height: 100vh; padding: var(--top) 40px 96px;
 }
 body.home-page section.on {
-    display: flex; flex-direction: column; align-items: center; animation: home-in 1.1s;
+    display: flex; flex-direction: column; align-items: center; animation: home-in .35s;
 }
 @keyframes home-in { from { opacity: 0; } }
 body.home-page h2 {
@@ -853,7 +853,7 @@ body.home-page .tile:hover img, body.home-page .tile:focus-visible img {
 body.home-page .tile span {
     position: absolute; inset: 0; display: grid; place-items: center;
     font-size: 12px; letter-spacing: .18em; padding-left: .18em;
-    color: var(--ink); text-transform: uppercase; text-shadow: 0 0 14px #000, 0 0 4px #000;
+    color: var(--ink); text-transform: uppercase; text-shadow: 0 0 14px #000, 0 0 6px #000, 0 1px 3px #000;
 }
 body.home-page .works {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 232px));
@@ -877,7 +877,7 @@ body.home-page .works a:hover img { filter: none; }
 body.home-page .works small {
     display: block; margin-top: 14px; padding-left: 10px;
     font-size: 11px; line-height: 20px;
-    letter-spacing: .1em; color: #c4bfb4;
+    letter-spacing: .1em; color: #d8d3c8;
 }
 body.home-page .works b {
     font-weight: 300; font-size: 12.5px; letter-spacing: .04em; color: #eeeae0;
@@ -889,6 +889,8 @@ body.home-page .text a {
     border-bottom: 1px solid #6d6a62; padding-bottom: 3px;
     user-select: text; -webkit-user-select: text;
 }
+body.home-page #legal h2 { opacity: .55; }
+body.home-page #legal .text p { color: #8f8b82; font-size: 11.5px; line-height: 1.8; }
 
 @media (max-width: 1000px) {
     body.home-page[data-open="1"]:not([data-at="home"]) section { opacity: .08; pointer-events: none; }

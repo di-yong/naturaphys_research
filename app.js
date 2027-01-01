@@ -102,8 +102,7 @@ let clearTrail = () => {};
 if (document.body.classList.contains('home-page')) {
     const nav = document.querySelector('#menu nav');
     const toggle = document.getElementById('toggle');
-    const landHome = !location.hash || location.hash === '#home';
-    paintBg(landHome);
+    paintBg(false);
     function menu(open) {
         nav.classList.toggle('shut', !open);
         toggle.setAttribute('aria-expanded', String(open));
@@ -159,7 +158,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         x.clearRect(0, 0, innerWidth, innerHeight);
         while (p.length && now - p[0].t >= life) p.shift();
         x.lineCap = 'round';
-        x.lineWidth = 1.2;
+        x.lineWidth = 1.6;
         for (let i = 2; i < p.length; i++) {
             const a = p[i - 2], b = p[i - 1], d = p[i];
             if (d.cut || b.cut) continue;

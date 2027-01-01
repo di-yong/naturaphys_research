@@ -189,7 +189,7 @@ function writeIndex(works) {
   if (!marker.test(html)) throw new Error("Could not find the archive list in index.html.");
   const next = html
     .replace(marker, () => `<!-- archive-list -->\n${sectionsHtml(works)}\n    <!-- /archive-list -->`)
-    .replace(/&copy; NATPHX \d{4}/, `&copy; NATPHX ${new Date().getFullYear()}`);
+    .replace(/(&copy; NATPHX <span id="year">)\d{4}/, `$1${new Date().getFullYear()}`);
   fs.writeFileSync(file, next);
 }
 
@@ -259,8 +259,9 @@ function writeWork(work, index, works) {
   </head>
   <body class="work-page">
     <div id="bg"></div>
+    <script>(function(){try{var s=["b5","c2","e3","j","k","l"];var a=(new URLSearchParams(location.search).get("bg")||"").toLowerCase();var p=s.indexOf(a)>-1?a:"";if(!p){try{p=sessionStorage.getItem("natphx-bg")||"";}catch(e){}}if(s.indexOf(p)<0)p=s[Math.floor(Math.random()*s.length)];try{sessionStorage.setItem("natphx-bg",p);}catch(e){}var b=document.getElementById("bg");if(b)b.style.backgroundImage="url(../../assets/bg/"+p+".webp)";if(document.body)document.body.dataset.bg=p;}catch(e){}})();</script>
     <div id="shade"></div>
-    <a id="card-close" href="../../index.html#collection">[ CLOSE ]</a>
+    <a id="card-close" href="../../index.html#${slugifyCategory(work.category)}">[ CLOSE ]</a>
     <a id="card-prev" href="../${prev.code.toLowerCase()}/index.html" aria-label="Previous, ${esc(prev.object)}">[ ← ]</a>
     <a id="card-next" href="../${next.code.toLowerCase()}/index.html" aria-label="Next, ${esc(next.object)}">[ → ]</a>
     <main id="object-card">
