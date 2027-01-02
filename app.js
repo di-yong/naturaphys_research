@@ -72,26 +72,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') goTo('card-next');
 });
 
-// Keep one surface while browsing works; re-roll only when returning to #home.
-const surfaces = ['b5', 'c2', 'e3', 'j', 'k', 'l'];
-const bgKey = 'natphx-bg';
-const bgEl = document.getElementById('bg');
-const bgBase = document.currentScript && document.currentScript.src
-    ? document.currentScript.src.replace(/app\.js(?:\?.*)?$/, '')
-    : '';
-
-function paintBg(fresh) {
-    if (!bgEl) return;
-    const asked = (new URLSearchParams(location.search).get('bg') || '').toLowerCase();
-    let pick = surfaces.includes(asked) ? asked : '';
-    if (!pick && !fresh) {
-        try { pick = sessionStorage.getItem(bgKey) || ''; } catch {}
-    }
-    if (!surfaces.includes(pick)) pick = surfaces[Math.floor(Math.random() * surfaces.length)];
-    try { sessionStorage.setItem(bgKey, pick); } catch {}
-    bgEl.style.backgroundImage = `url(${bgBase}assets/bg/${pick}.webp)`;
-    document.body.dataset.bg = pick;
-}
+// The background changes once a month. The small script in each page sets it before the first paint.
 
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -102,14 +83,12 @@ let clearTrail = () => {};
 if (document.body.classList.contains('home-page')) {
     const nav = document.querySelector('#menu nav');
     const toggle = document.getElementById('toggle');
-    paintBg(false);
     function menu(open) {
         nav.classList.toggle('shut', !open);
         toggle.setAttribute('aria-expanded', String(open));
         document.body.dataset.open = open ? '1' : '0';
     }
     toggle.onclick = () => menu(nav.classList.contains('shut'));
-    let routed = false;
     function go() {
         let id = location.hash.slice(1) || 'home';
         if (id === 'screen-list') id = 'collection';
@@ -118,15 +97,11 @@ if (document.body.classList.contains('home-page')) {
         document.body.dataset.at = s.id;
         nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + (s.querySelector('.works') ? 'collection' : s.id)));
         menu(s.id === 'home' || innerWidth > 1000);
-        if (routed && s.id === 'home') paintBg(true);
         clearTrail();
         scrollTo(0, 0);
     }
     addEventListener('hashchange', go);
     go();
-    routed = true;
-} else {
-    paintBg(false);
 }
 
 // A light thread follows the pointer. Sample sparsely so returning home stays snappy.
@@ -157,12 +132,19 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
         if (stamp !== gen) return;
         x.clearRect(0, 0, innerWidth, innerHeight);
         while (p.length && now - p[0].t >= life) p.shift();
-        x.lineCap = 'round';
-        x.lineWidth = 1.6;
+        // Flat ends that only touch, added together: overlapping round ends showed up as bright dots.
+        // The thread itself is see-through in style.css, so crossing lines do not get brighter either.
+        x.lineCap = 'butt';
+        x.globalCompositeOperation = 'lighter';
+        x.lineWidth = 2;
+        const spare = cap - p.length;
         for (let i = 2; i < p.length; i++) {
             const a = p[i - 2], b = p[i - 1], d = p[i];
             if (d.cut || b.cut) continue;
-            x.strokeStyle = `rgba(205,200,188,${0.55 * (1 - (now - d.t) / life)})`;
+            const age = Math.max(0, now - d.t) / life;
+            // A full thread gives up its oldest end softly.
+            const tail = Math.min(1, (i + spare) / 30);
+            x.strokeStyle = `rgba(205,200,188,${(1 - age * age) * tail})`;
             x.beginPath();
             x.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
             x.quadraticCurveTo(b.x, b.y, (b.x + d.x) / 2, (b.y + d.y) / 2);

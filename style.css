@@ -387,8 +387,8 @@ html.js body:not(.archive-unlocked) #screen-list {
     margin: 0;
     font-family: "Helvetica Neue", "Helvetica", Arial, sans-serif;
     font-weight: 200;
-    font-size: 14px;
-    letter-spacing: 0.28em;
+    font-size: 17px;
+    letter-spacing: 0.22em;
     line-height: 1.45;
     color: #d6d2ca;
     text-transform: uppercase;
@@ -782,14 +782,14 @@ body.home-page:not([data-at="home"]) #shade, body.work-page #shade { opacity: .6
 body.work-page #object-card { position: relative; z-index: 1; }
 body.home-page canvas, body.work-page canvas {
     position: fixed; inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 4;
+    pointer-events: none; z-index: 4; opacity: .6;
 }
 body.home-page #custom-cursor, body.work-page #custom-cursor { display: none; }
 body.work-page #card-email { user-select: text; -webkit-user-select: text; }
 
 body.home-page #mark {
     position: fixed; top: var(--edge); left: 50%; transform: translateX(-50%);
-    font-weight: 300; font-size: 14px; line-height: 24px;
+    font-weight: 300; font-size: 16px; line-height: 24px;
     letter-spacing: .55em; padding-left: .55em; color: var(--ink); z-index: 5;
 }
 body.home-page #menu { position: fixed; top: var(--edge); left: var(--edge); z-index: 6; }
@@ -824,8 +824,8 @@ body.home-page section.on {
 }
 @keyframes home-in { from { opacity: 0; } }
 body.home-page h2 {
-    font-weight: 300; font-size: 13px; line-height: 24px;
-    letter-spacing: .28em; padding-left: .28em; margin: 0 0 52px;
+    font-weight: 300; font-size: 15px; line-height: 24px;
+    letter-spacing: .26em; padding-left: .26em; margin: 0 0 52px;
     color: var(--ink); text-transform: uppercase; text-align: center;
 }
 body.home-page .tiles { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
@@ -880,11 +880,11 @@ body.home-page .works small {
     letter-spacing: .1em; color: #d8d3c8;
 }
 body.home-page .works b {
-    font-weight: 300; font-size: 12.5px; letter-spacing: .04em; color: #eeeae0;
+    font-weight: 300; font-size: 13.5px; letter-spacing: .04em; color: #eeeae0;
 }
 body.home-page .text { width: 100%; max-width: 480px; text-align: center; }
 body.home-page .text p { margin: 0 0 24px; }
-body.home-page .text .big { font-weight: 300; font-size: 14px; letter-spacing: .12em; color: var(--ink); }
+body.home-page .text .big { font-weight: 300; font-size: 15.5px; letter-spacing: .12em; color: var(--ink); }
 body.home-page .text a {
     border-bottom: 1px solid #6d6a62; padding-bottom: 3px;
     user-select: text; -webkit-user-select: text;

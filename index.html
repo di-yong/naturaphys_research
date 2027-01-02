@@ -27,7 +27,7 @@
   </head>
   <body class="home-page" data-at="home">
     <div id="bg"></div>
-    <script>(function(){try{var s=["b5","c2","e3","j","k","l"];var a=(new URLSearchParams(location.search).get("bg")||"").toLowerCase();var p=s.indexOf(a)>-1?a:"";if(!p){try{p=sessionStorage.getItem("natphx-bg")||"";}catch(e){}}if(s.indexOf(p)<0)p=s[Math.floor(Math.random()*s.length)];try{sessionStorage.setItem("natphx-bg",p);}catch(e){}var b=document.getElementById("bg");if(b)b.style.backgroundImage="url(assets/bg/"+p+".webp)";if(document.body)document.body.dataset.bg=p;}catch(e){}})();</script>
+    <script>(function(){try{var s=["b5","c2","e3","j","k","l"];var a=(new URLSearchParams(location.search).get("bg")||"").toLowerCase();var d=new Date();var p=s.indexOf(a)>-1?a:s[(d.getFullYear()*12+d.getMonth())%s.length];var b=document.getElementById("bg");if(b)b.style.backgroundImage="url(assets/bg/"+p+".webp)";if(document.body)document.body.dataset.bg=p;}catch(e){}})();</script>
     <div id="shade"></div>
     <a id="mark" href="#home">NATPHX</a>
 
@@ -61,10 +61,10 @@
     </section>
     <section id="fireweed"><h2>Fireweed</h2>
       <div class="works">
-        <a href="archive/fw-vt-0001/"><img src="assets/thumbs/fw-vt-0001.webp" alt="" loading="lazy" /><small>FW-VT-0001<br /><b>Fireweed Gilet</b></small></a>
+        <a href="archive/fw-vt-0001/"><img src="assets/thumbs/fw-vt-0001.webp" alt="" loading="lazy" /><small>FW-VT-0001<br /><b>Fireweed Vest</b></small></a>
         <a href="archive/fw-tr-0003/"><img src="assets/thumbs/fw-tr-0003.webp" alt="" loading="lazy" /><small>FW-TR-0003<br /><b>Fireweed Drop-Crotch Trousers</b></small></a>
         <a href="archive/fw-ct-0002/"><img src="assets/thumbs/fw-ct-0002.webp" alt="" loading="lazy" /><small>FW-CT-0002<br /><b>Fireweed Coat</b></small></a>
-        <a href="archive/wf-rb-0001/"><img src="assets/thumbs/wf-rb-0001.webp" alt="" loading="lazy" /><small>WF-RB-0001<br /><b>Fireweed Robe</b></small></a>
+        <a href="archive/wf-rb-0001/"><img src="assets/thumbs/wf-rb-0001.webp" alt="" loading="lazy" /><small>WF-RB-0001<br /><b>White Fireweed Robe</b></small></a>
         <a href="archive/fw-rb-0002/"><img src="assets/thumbs/fw-rb-0002.webp" alt="" loading="lazy" /><small>FW-RB-0002<br /><b>Fireweed Robe</b></small></a>
       </div>
     </section>
